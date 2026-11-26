@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BASKETSTORE — Gorras de Jugadores, MVP y Leyendas</title>
+  <style>
+    :root {
+      --bg-main: #090a0c;
+      --bg-card: #121419;
+      --bg-elevated: #181b22;
+      --accent: #ff7417;
+      --accent-hover: #ff8a3d;
+      --gold: #f5b942;
+      --gold-dark: #9c6b11;
+      --text-main: #f5f6f8;
+      --text-muted: #9ea4b0;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Encabezado fijo */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 6%;
+      background-color: rgba(9, 10, 12, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 1.4rem;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 0.06em;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    .cart-btn {
+      background-color: var(--accent);
+      color: #090a0c;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .cart-btn:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 2.5rem;
+      padding: 3.5rem 6%;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background-color: rgba(255, 116, 23, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(255, 116, 23, 0.35);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.4vw, 3.4rem);
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1.08;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.02rem;
+      max-width: 540px;
+      margin-bottom: 1.75rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #090a0c;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 0.85rem 1.7rem;
+      border-radius: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      font-size: 0.9rem;
+      transition: background-color 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .hero-visual {
+      background: radial-gradient(circle at center, rgba(255, 116, 23, 0.2), transparent 68%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-visual img {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      border-radius: 14px;
+      display: block;
+    }
+
+    /* Secciones generales */
+    section {
+      padding: 3.2rem 6%;
+      max-width: 1320px;
+      margin: 0 auto;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-title {
+      font-size: 1.7rem;
+      font-weight: 900;
+      font-style: italic;
+      text-transform: uppercase;
+    }
+
+    /* Filtros */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .filter-btn {
+      background-color: var(--bg-card);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background-color: var(--accent);
+      color: #090a0c;
+      border-color: var(--accent);
+    }
+
+    /* Grilla de productos */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 116, 23, 0.45);
+    }
+
+    .card.champion {
+      border-color: rgba(245, 185, 66, 0.55);
+      background: linear-gradient(165deg, #1b1710 0%, #121419 55%);
+    }
+
+    .badge {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .card.champion .badge {
+      background-color: rgba(245, 185, 66, 0.2);
+      color: var(--gold);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      background-color: var(--bg-elevated);
+      border-radius: 12px;
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 185px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .card-img-wrap::after {
+      content: "GORRA NEGRA";
+      position: absolute;
+      bottom: 0.65rem;
+      right: 0.65rem;
+      background-color: rgba(9, 10, 12, 0.85);
+      color: var(--text-main);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 0.22rem 0.55rem;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .card.champion .card-img-wrap::after {
+      content: "GORRA BLANCA · EDICIÓN CAMPEÓN";
+      background-color: var(--gold);
+      color: #090a0c;
+      border-color: var(--gold-dark);
+    }
+
+    .player-name {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 0.2rem;
+    }
+
+    .subtitle {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: auto;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .card.champion .price {
+      color: var(--gold);
+    }
+
+    .add-btn {
+      background-color: var(--accent);
+      color: #090a0c;
+      border: none;
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    .add-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    /* Sección de experiencia / empaque */
+    .packaging-section {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .experience-heading {
+      border-left: 4px solid var(--accent);
+      padding-left: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .experience-heading h2 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.15;
+      text-transform: uppercase;
+    }
+
+    .packaging-section p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .box-switcher {
+      display: flex;
+      gap: 0.6rem;
+      margin-top: 1.15rem;
+      flex-wrap: wrap;
+    }
+
+    .box-tab {
+      background-color: var(--bg-elevated);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .box-tab.active {
+      background-color: var(--accent);
+      color: #090a0c;
+      border-color: var(--accent);
+    }
+
+    .packaging-media {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 260px;
+    }
+
+    .packaging-media img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+    }
+
+    /* Beneficios */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .feature-item {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.2rem;
+      text-align: center;
+    }
+
+    .feature-item h3 {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .feature-item p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Carrito flotante */
+    .cartbox {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      width: 340px;
+      max-width: calc(100vw - 3rem);
+      background-color: #14171e;
+      border: 1px solid rgba(255, 116, 23, 0.45);
+      border-radius: 16px;
+      padding: 1.2rem;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      z-index: 200;
+      display: none;
+    }
+
+    .cartbox.open {
+      display: block;
+    }
+
+    .cart-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cart-header h3 {
+      font-size: 1rem;
+      font-weight: 800;
+    }
+
+    .close-cart {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      list-style: none;
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      background-color: var(--bg-main);
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+
+    .cart-item-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-item-title {
+      font-weight: 700;
+    }
+
+    .cart-item-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .remove-btn {
+      background: rgba(255, 70, 70, 0.16);
+      color: #ff7b7b;
+      border: none;
+      border-radius: 6px;
+      padding: 0.25rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cart-empty {
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      text-align: center;
+      padding: 1rem 0;
+    }
+
+    .cart-total-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 900;
+      font-size: 1rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border-subtle);
+      margin-bottom: 0.85rem;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background-color: var(--accent);
+      color: #090a0c;
+      border: none;
+      padding: 0.7rem;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Footer limpio y compacto */
+    footer {
+      text-align: center;
+      padding: 1.5rem 6%;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+      margin-top: 2rem;
+      background-color: #07080a;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .hero,
+      .packaging-section {
+        grid-template-columns: 1fr;
+      }
+
+      nav {
+        gap: 1rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      header {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      nav a {
+        font-size: 0.82rem;
+      }
+
+      .features {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#inicio" class="logo">
+      <svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true">
+        <circle cx="18" cy="18" r="16" fill="#ff7417" />
+        <path d="M4 18 H32 M18 2 V34 M7 7 C14 14, 14 22, 7 29 M29 7 C22 14, 22 22, 29 29" stroke="#090a0c" stroke-width="2.2" fill="none" />
+      </svg>
+      <span>BASKET<span>STORE</span></span>
+    </a>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#catalogo">MVP</a>
+      <button type="button" class="cart-btn" onclick="toggleCart()">
+        Carrito (<span id="cart-count">0</span>)
+      </button>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div>
+        <span class="hero-tag">Drop Especial · Colección Urbana</span>
+        <h1>GORRAS DE JUGADORES, MVP Y LEYENDAS</h1>
+        <p>
+          Diseños inspirados en los íconos que marcaron época dentro y fuera de la pintura.
+          Estructura firme, bordados de alta densidad y ediciones especiales de campeonato.
+        </p>
+        <a href="#catalogo" class="cta-btn">Ver catálogo</a>
+      </div>
+      <div class="hero-visual">
+        <img
+          id="hero-img"
+          src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260'%3E%3Crect width='400' height='260' rx='18' fill='%23121419'/%3E%3Cpath d='M90 155 C95 85, 295 85, 305 155 Z' fill='%231d222b' stroke='%23ff7417' stroke-width='3'/%3E%3Cpath d='M75 155 Q205 185 345 162 L310 148 Q195 165 75 155 Z' fill='%23ff7417'/%3E%3Ctext x='200' y='132' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='900' font-style='italic' font-size='26'%3E23 · MVP%3C/text%3E%3C/svg%3E"
+          alt="Gorra de Michael Jordan edición especial"
+        />
+      </div>
+    </section>
+
+    <section id="catalogo">
+      <div class="section-header">
+        <h2 class="section-title">Catálogo</h2>
+        <div class="filters" role="group" aria-label="Filtrar por categoría">
+          <button type="button" class="filter-btn active" onclick="filter('all', this)">Todos</button>
+          <button type="button" class="filter-btn" onclick="filter('actuales', this)">Actuales</button>
+          <button type="button" class="filter-btn" onclick="filter('mvp', this)">MVP</button>
+          <button type="button" class="filter-btn" onclick="filter('leyendas', this)">Leyendas</button>
+        </div>
+      </div>
+
+      <div class="grid" id="product-grid">
+        <article class="card" data-category="leyendas mvp">
+          <div>
+            <span class="badge">Leyendas · MVP</span>
+            <div class="card-img-wrap">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23181b22'/%3E%3Cpath d='M70 120 C75 62, 240 62, 248 120 Z' fill='%23111318' stroke='%23ff7417' stroke-width='2.5'/%3E%3Cpath d='M58 120 Q165 144 280 125 L252 114 Q158 128 58 120 Z' fill='%23ff7417'/%3E%3Ctext x='160' y='100' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='900' font-style='italic' font-size='22'%3E#23 MJ%3C/text%3E%3C/svg%3E"
+                alt="Gorra Michael Jordan"
+              />
+            </div>
+            <h3 class="player-name">Michael Jordan</h3>
+            <p class="subtitle">Six Rings Legacy · Bordado frontal 3D</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">$27.990</span>
+            <button type="button" class="add-btn" onclick="add('Michael Jordan', 27990)">Agregar</button>
+          </div>
+        </article>
+
+        <article class="card" data-category="actuales mvp">
+          <div>
+            <span class="badge">Actuales · MVP</span>
+            <div class="card-img-wrap">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23181b22'/%3E%3Cpath d='M70 120 C75 62, 240 62, 248 120 Z' fill='%23111318' stroke='%23f5b942' stroke-width='2.5'/%3E%3Cpath d='M58 120 Q165 144 280 125 L252 114 Q158 128 58 120 Z' fill='%23293241'/%3E%3Ctext x='160' y='100' text-anchor='middle' fill='%23f5b942' font-family='sans-serif' font-weight='900' font-style='italic' font-size='21'%3E#15 JOKIC%3C/text%3E%3C/svg%3E"
+                alt="Gorra Nikola Jokić"
+              />
+            </div>
+            <h3 class="player-name">Nikola Jokić</h3>
+            <p class="subtitle">Triple-Double Maestro · Serie MVP</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">$26.990</span>
+            <button type="button" class="add-btn" onclick="add('Nikola Jokić', 26990)">Agregar</button>
+          </div>
+        </article>
+
+        <article class="card champion" data-category="actuales mvp">
+          <div>
+            <span class="badge">Campeón · MVP</span>
+            <div class="card-img-wrap">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23f4f5f7'/%3E%3Cpath d='M70 120 C75 62, 240 62, 248 120 Z' fill='%23ffffff' stroke='%239c6b11' stroke-width='2.5'/%3E%3Cpath d='M58 120 Q165 144 280 125 L252 114 Q158 128 58 120 Z' fill='%23f5b942'/%3E%3Ctext x='160' y='100' text-anchor='middle' fill='%23121419' font-family='sans-serif' font-weight='900' font-style='italic' font-size='20'%3E#2 SGA CHAMP%3C/text%3E%3C/svg%3E"
+                alt="Gorra Shai Gilgeous-Alexander Edición Campeón"
+              />
+            </div>
+            <h3 class="player-name">Shai Gilgeous-Alexander</h3>
+            <p class="subtitle">Edición Campeón · Detalles en dorado</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">$29.990</span>
+            <button type="button" class="add-btn" onclick="add('Shai Gilgeous-Alexander (Campeón)', 29990)">Agregar</button>
+          </div>
+        </article>
+
+        <article class="card" data-category="leyendas mvp">
+          <div>
+            <span class="badge">Leyendas · MVP</span>
+            <div class="card-img-wrap">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23181b22'/%3E%3Cpath d='M70 120 C75 62, 240 62, 248 120 Z' fill='%23111318' stroke='%23a855f7' stroke-width='2.5'/%3E%3Cpath d='M58 120 Q165 144 280 125 L252 114 Q158 128 58 120 Z' fill='%23f5b942'/%3E%3Ctext x='160' y='100' text-anchor='middle' fill='%23f5b942' font-family='sans-serif' font-weight='900' font-style='italic' font-size='21'%3E#24 MAMBA%3C/text%3E%3C/svg%3E"
+                alt="Gorra Kobe Bryant"
+              />
+            </div>
+            <h3 class="player-name">Kobe Bryant</h3>
+            <p class="subtitle">Mamba Mentality · Tributo clásico</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">$27.990</span>
+            <button type="button" class="add-btn" onclick="add('Kobe Bryant', 27990)">Agregar</button>
+          </div>
+        </article>
+
+        <article class="card" data-category="actuales">
+          <div>
+            <span class="badge">Actuales</span>
+            <div class="card-img-wrap">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23181b22'/%3E%3Cpath d='M70 120 C75 62, 240 62, 248 120 Z' fill='%23111318' stroke='%2338bdf8' stroke-width='2.5'/%3E%3Cpath d='M58 120 Q165 144 280 125 L252 114 Q158 128 58 120 Z' fill='%232563eb'/%3E%3Ctext x='160' y='100' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='900' font-style='italic' font-size='21'%3E#77 LUKA%3C/text%3E%3C/svg%3E"
+                alt="Gorra Luka Dončić"
+              />
+            </div>
+            <h3 class="player-name">Luka Dončić</h3>
+            <p class="subtitle">Step-Back Court · Línea actual</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">$25.990</span>
+            <button type="button" class="add-btn" onclick="add('Luka Dončić', 25990)">Agregar</button>
+          </div>
+        </article>
+
+        <article class="card" data-category="actuales mvp">
+          <div>
+            <span class="badge">Actuales · MVP</span>
+            <div class="card-img-wrap">
+              <img
+                src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200'%3E%3Crect width='320' height='200' fill='%23181b22'/%3E%3Cpath d='M70 120 C75 62, 240 62, 248 120 Z' fill='%23111318' stroke='%23f5b942' stroke-width='2.5'/%3E%3Cpath d='M58 120 Q165 144 280 125 L252 114 Q158 128 58 120 Z' fill='%23f5b942'/%3E%3Ctext x='160' y='100' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='900' font-style='italic' font-size='21'%3E#30 CURRY%3C/text%3E%3C/svg%3E"
+                alt="Gorra Stephen Curry"
+              />
+            </div>
+            <h3 class="player-name">Stephen Curry</h3>
+            <p class="subtitle">Deep Range · Unanimous MVP</p>
+          </div>
+          <div class="card-footer">
+            <span class="price">$26.990</span>
+            <button type="button" class="add-btn" onclick="add('Stephen Curry', 26990)">Agregar</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="empaque">
+      <div class="packaging-section">
+        <div>
+          <div class="experience-heading">
+            <h2>UNA EXPERIENCIA BASKETSTORE</h2>
+          </div>
+          <p>
+            Cada gorra llega con una presentación especial, pensada para los fanáticos del básquet.
+            Elegí tu jugador favorito y llevate un diseño con identidad propia.
+          </p>
+          <div class="box-switcher" role="group" aria-label="Elegir presentación">
+            <button type="button" class="box-tab active" onclick="switchBox('jordan', this)">Caja Jordan #23</button>
+            <button type="button" class="box-tab" onclick="switchBox('shai', this)">Caja Shai Campeón #2</button>
+          </div>
+        </div>
+
+        <div class="packaging-media">
+          <img
+            id="box-img"
+            src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 440'%3E%3Cdefs%3E%3ClinearGradient id='wood' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%236e4222'/%3E%3Cstop offset='100%25' stop-color='%23432511'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='440' rx='18' fill='url(%23wood)'/%3E%3Crect x='36' y='28' width='360' height='155' rx='10' fill='%23111318' stroke='%23ff7417' stroke-width='3'/%3E%3Ctext x='216' y='92' text-anchor='middle' fill='%23ff7417' font-family='sans-serif' font-weight='900' font-style='italic' font-size='32'%3EBASKETSTORE%3C/text%3E%3Ctext x='216' y='135' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='18'%3EGORRAS DE BÁSQUET%3C/text%3E%3Crect x='36' y='192' width='360' height='195' rx='10' fill='%23181b22' stroke='%23333946' stroke-width='2'/%3E%3Cpath d='M110 315 C118 232, 305 232, 315 315 Z' fill='%230d0f13' stroke='%23ff7417' stroke-width='3'/%3E%3Cpath d='M92 315 Q215 348 355 322 L320 306 Q210 326 92 315 Z' fill='%23ff7417'/%3E%3Ctext x='212' y='262' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='900' font-size='16'%3EMICHAEL JORDAN%3C/text%3E%3Ctext x='212' y='292' text-anchor='middle' fill='%23ff7417' font-family='sans-serif' font-weight='900' font-style='italic' font-size='28'%3E23%3C/text%3E%3Crect x='420' y='70' width='180' height='230' rx='10' fill='%23111318' stroke='%23ff7417' stroke-width='2.5'/%3E%3Ctext x='510' y='175' text-anchor='middle' fill='%23ff7417' font-family='sans-serif' font-weight='900' font-style='italic' font-size='22'%3EBASKET%3C/text%3E%3Ctext x='510' y='202' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='900' font-style='italic' font-size='22'%3ESTORE%3C/text%3E%3Crect x='435' y='315' width='165' height='75' rx='8' fill='%23121419' stroke='%23f5b942' stroke-width='2'/%3E%3Ctext x='517' y='358' text-anchor='middle' fill='%23f5b942' font-family='sans-serif' font-weight='900' font-style='italic' font-size='22'%3E¡Gracias!%3C/text%3E%3C/svg%3E"
+            alt="Presentación especial BASKETSTORE Michael Jordan #23"
+          />
+        </div>
+      </div>
+
+      <div class="features">
+        <div class="feature-item">
+          <h3>ENVÍOS</h3>
+          <p>A todo el país</p>
+        </div>
+        <div class="feature-item">
+          <h3>COMPRA SEGURA</h3>
+          <p>Atención personalizada</p>
+        </div>
+        <div class="feature-item">
+          <h3>PAGOS</h3>
+          <p>Varias opciones</p>
+        </div>
+        <div class="feature-item">
+          <h3>CALIDAD</h3>
+          <p>Estilo premium</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cartbox" id="cartbox" aria-label="Carrito de compras">
+    <div class="cart-header">
+      <h3>Tu carrito</h3>
+      <button type="button" class="close-cart" onclick="toggleCart()" aria-label="Cerrar carrito">&times;</button>
+    </div>
+    <ul class="cart-items" id="cart-items"></ul>
+    <div class="cart-total-row">
+      <span>Total</span>
+      <span id="cart-total">$0</span>
+    </div>
+    <button type="button" class="checkout-btn" onclick="checkout()">Finalizar pedido</button>
+  </aside>
+
+  <footer>
+    BASKETSTORE · Gorras de básquet, MVP y leyendas.
+  </footer>
+
+  <script>
+    const cart = [];
+
+    const boxSvgs = {
+      jordan: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 440'%3E%3Cdefs%3E%3ClinearGradient id='wood' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%236e4222'/%3E%3Cstop offset='100%25' stop-color='%23432511'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='440' rx='18' fill='url(%23wood)'/%3E%3Crect x='36' y='28' width='360' height='155' rx='10' fill='%23111318' stroke='%23ff7417' stroke-width='3'/%3E%3Ctext x='216' y='92' text-anchor='middle' fill='%23ff7417' font-family='sans-serif' font-weight='900' font-style='italic' font-size='32'%3EBASKETSTORE%3C/text%3E%3Ctext x='216' y='135' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='800' font-size='18'%3EGORRAS DE BÁSQUET%3C/text%3E%3Crect x='36' y='192' width='360' height='195' rx='10' fill='%23181b22' stroke='%23333946' stroke-width='2'/%3E%3Cpath d='M110 315 C118 232, 305 232, 315 315 Z' fill='%230d0f13' stroke='%23ff7417' stroke-width='3'/%3E%3Cpath d='M92 315 Q215 348 355 322 L320 306 Q210 326 92 315 Z' fill='%23ff7417'/%3E%3Ctext x='212' y='262' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='900' font-size='16'%3EMICHAEL JORDAN%3C/text%3E%3Ctext x='212' y='292' text-anchor='middle' fill='%23ff7417' font-family='sans-serif' font-weight='900' font-style='italic' font-size='28'%3E23%3C/text%3E%3Crect x='420' y='70' width='180' height='230' rx='10' fill='%23111318' stroke='%23ff7417' stroke-width='2.5'/%3E%3Ctext x='510' y='175' text-anchor='middle' fill='%23ff7417' font-family='sans-serif' font-weight='900' font-style='italic' font-size='22'%3EBASKET%3C/text%3E%3Ctext x='510' y='202' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='900' font-style='italic' font-size='22'%3ESTORE%3C/text%3E%3Crect x='435' y='315' width='165' height='75' rx='8' fill='%23121419' stroke='%23f5b942' stroke-width='2'/%3E%3Ctext x='517' y='358' text-anchor='middle' fill='%23f5b942' font-family='sans-serif' font-weight='900' font-style='italic' font-size='22'%3E¡Gracias!%3C/text%3E%3C/svg%3E",
+      shai: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 440'%3E%3Cdefs%3E%3ClinearGradient id='wood2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%236e4222'/%3E%3Cstop offset='100%25' stop-color='%23432511'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='640' height='440' rx='18' fill='url(%23wood2)'/%3E%3Crect x='36' y='28' width='360' height='155' rx='10' fill='%23111318' stroke='%23f5b942' stroke-width='3'/%3E%3Ctext x='216' y='82' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='900' font-style='italic' font-size='22'%3ESHAI GILGEOUS-ALEXANDER%3C/text%3E%3Ctext x='216' y='124' text-anchor='middle' fill='%23f5b942' font-family='sans-serif' font-weight='900' font-style='italic' font-size='34'%3ECAMPEÓN #2%3C/text%3E%3Crect x='36' y='192' width='360' height='195' rx='10' fill='%23181b22' stroke='%23f5b942' stroke-width='2'/%3E%3Cpath d='M110 315 C118 232, 305 232, 315 315 Z' fill='%23ffffff' stroke='%23f5b942' stroke-width='3'/%3E%3Cpath d='M92 315 Q215 348 355 322 L320 306 Q210 326 92 315 Z' fill='%23f5b942'/%3E%3Ctext x='212' y='262' text-anchor='middle' fill='%23121419' font-family='sans-serif' font-weight='900' font-size='15'%3ESHAI GILGEOUS-ALEXANDER%3C/text%3E%3Ctext x='212' y='292' text-anchor='middle' fill='%239c6b11' font-family='sans-serif' font-weight='900' font-style='italic' font-size='24'%3ECHAMPION #2%3C/text%3E%3Crect x='420' y='70' width='180' height='230' rx='10' fill='%23111318' stroke='%23ff7417' stroke-width='2.5'/%3E%3Ctext x='510' y='175' text-anchor='middle' fill='%23ff7417' font-family='sans-serif' font-weight='900' font-style='italic' font-size='22'%3EBASKET%3C/text%3E%3Ctext x='510' y='202' text-anchor='middle' fill='%23ffffff' font-family='sans-serif' font-weight='900' font-style='italic' font-size='22'%3ESTORE%3C/text%3E%3Crect x='435' y='315' width='165' height='75' rx='8' fill='%23121419' stroke='%23f5b942' stroke-width='2'/%3E%3Ctext x='517' y='358' text-anchor='middle' fill='%23f5b942' font-family='sans-serif' font-weight='900' font-style='italic' font-size='22'%3E¡Gracias!%3C/text%3E%3C/svg%3E"
+    };
+
+    function switchBox(key, btnEl) {
+      document.querySelectorAll(".box-tab").forEach((b) => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      const img = document.getElementById("box-img");
+      if (img && boxSvgs[key]) {
+        img.src = boxSvgs[key];
+      }
+    }
+
+    function formatARS(amount) {
+      return "$" + amount.toLocaleString("es-AR");
+    }
+
+    function toggleCart() {
+      const box = document.getElementById("cartbox");
+      box.classList.toggle("open");
+    }
+
+    function filter(category, btnEl) {
+      const buttons = document.querySelectorAll(".filter-btn");
+      buttons.forEach((b) => b.classList.remove("active"));
+      if (btnEl) {
+        btnEl.classList.add("active");
+      }
+
+      const cards = document.querySelectorAll("#product-grid .card");
+      cards.forEach((card) => {
+        const categories = (card.getAttribute("data-category") || "").split(/\s+/);
+        if (category === "all" || categories.includes(category)) {
+          card.style.display = "flex";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+
+    function add(name, price) {
+      const existing = cart.find((item) => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      renderCart();
+      document.getElementById("cartbox").classList.add("open");
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const list = document.getElementById("cart-items");
+      const countEl = document.getElementById("cart-count");
+      const totalEl = document.getElementById("cart-total");
+
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalAmount = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      countEl.textContent = totalQty;
+      totalEl.textContent = formatARS(totalAmount);
+
+      if (cart.length === 0) {
+        list.innerHTML = '<li class="cart-empty">Todavía no agregaste gorras.</li>';
+        return;
+      }
+
+      list.innerHTML = cart
+        .map(
+          (item, idx) => `
+          <li class="cart-item">
+            <div class="cart-item-info">
+              <span class="cart-item-title">${item.name}</span>
+              <span class="cart-item-sub">${item.qty} x ${formatARS(item.price)}</span>
+            </div>
+            <button type="button" class="remove-btn" onclick="removeItem(${idx})">Quitar</button>
+          </li>
+        `
+        )
+        .join("");
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Tu carrito está vacío.");
+        return;
+      }
+      const totalAmount = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+      alert("Pedido listo. Total a abonar: " + formatARS(totalAmount));
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>
